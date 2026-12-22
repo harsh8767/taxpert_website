@@ -1,0 +1,125 @@
+/* ═══════════════════════════════════════════
+   ABOUT STORY — 2×2 photos left, text right
+═══════════════════════════════════════════ */
+.AboutStory {
+  background: #ffffff;
+  padding: 8rem 2rem;
+}
+
+.AboutStory-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+/* ── 2×2 photo grid ── */
+.AboutStory-photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 1rem;
+}
+
+.AboutStory-photo {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 0.75rem;
+  display: block;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.AboutStory-photo:hover {
+  transform: scale(1.03);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+}
+
+/* ── Right text ── */
+.AboutStory-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.AboutStory-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #9ca3af;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.AboutStory-title {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 800;
+  color: #111827;
+  line-height: 1.25;
+  margin: 0;
+}
+
+.AboutStory-para {
+  font-size: 0.9rem;
+  line-height: 1.8;
+  color: #4b5563;
+  margin: 0;
+}
+
+/* Bold italic pull-quote */
+.AboutStory-quote {
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-style: italic;
+  color: #111827;
+  line-height: 1.6;
+  margin: 0.5rem 0;
+  padding-left: 1rem;
+  border-left: 3px solid #f97316;
+}
+
+/* CTA button */
+.AboutStory-cta {
+  display: inline-block;
+  background: #1e3a8a;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.9rem 2rem;
+  border-radius: 0.4rem;
+  margin-top: 0.5rem;
+  transition: background 0.2s, transform 0.2s;
+  align-self: flex-start;
+}
+
+.AboutStory-cta:hover {
+  background: #f97316;
+  transform: translateY(-2px);
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .AboutStory-container {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .AboutStory-photo {
+    height: 180px;
+  }
+}
+
+@media (max-width: 540px) {
+  .AboutStory {
+    padding: 3rem 1.25rem;
+  }
+
+  .AboutStory-photo {
+    height: 140px;
+  }
+}

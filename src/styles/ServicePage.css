@@ -1,0 +1,150 @@
+/* ═══════════════════════════════════════════
+   SERVICE DETAIL PAGE — offerings + links
+═══════════════════════════════════════════ */
+.ServiceDetail {
+  background: #ffffff;
+  padding: 4.5rem 2rem 5rem;
+}
+
+.ServiceDetail-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.ServiceDetail-header {
+  margin-bottom: 2.5rem;
+}
+
+.ServiceDetail-heading {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 800;
+  color: #0f2318;
+  margin: 0 0 0.5rem;
+}
+
+.ServiceDetail-sub {
+  font-size: 1rem;
+  color: #4b5563;
+  margin: 0;
+}
+
+/* Offerings grid */
+.ServiceDetail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 3.5rem;
+}
+
+.ServiceDetail-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+  border-radius: 1rem;
+  padding: 1.25rem 1.4rem;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ServiceDetail-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(249, 115, 22, 0.4);
+  box-shadow: 0 12px 32px rgba(15, 35, 24, 0.08);
+}
+
+.ServiceDetail-check {
+  color: #f97316;
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.ServiceDetail-card-text {
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.55;
+  color: #1f2937;
+}
+
+/* Other services links */
+.ServiceDetail-more {
+  border-top: 1px solid #e5e7eb;
+  padding-top: 2rem;
+}
+
+.ServiceDetail-more-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #a16207;
+  margin-bottom: 1rem;
+}
+
+.ServiceDetail-more-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.ServiceDetail-more-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid #d1d5db;
+  color: #0f2318;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+
+.ServiceDetail-more-link:hover {
+  border-color: #f97316;
+  color: #ea6c08;
+  background: #fff7ed;
+}
+
+/* Not found */
+.ServiceDetail-notfound {
+  min-height: 50vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  background: #ffffff;
+}
+
+.ServiceDetail-notfound h1 {
+  color: #0f2318;
+  margin: 0;
+}
+
+.ServiceDetail-back {
+  color: #f97316;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .ServiceDetail-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .ServiceDetail {
+    padding: 3rem 1.25rem 4rem;
+  }
+
+  .ServiceDetail-grid {
+    grid-template-columns: 1fr;
+  }
+}

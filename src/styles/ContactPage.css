@@ -1,0 +1,42 @@
+.ContactPage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.ContactPage main {
+  flex: 1;
+}
+
+.ContactPage-hero {
+  background: linear-gradient(135deg, #1e3a8a 0%, #f97316 100%);
+  color: #ffffff;
+  padding: 8rem 2rem 4rem;
+  text-align: center;
+}
+
+.ContactPage-hero-title {
+  font-size: 3rem;
+  font-weight: 800;
+  margin: 0 0 1rem;
+}
+
+.ContactPage-hero-subtitle {
+  font-size: 1.25rem;
+  color: #e0e7ff;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .ContactPage-hero {
+    padding: 7rem 1.5rem 3rem;
+  }
+
+  .ContactPage-hero-title {
+    font-size: 2rem;
+  }
+
+  .ContactPage-hero-subtitle {
+    font-size: 1rem;
+  }
+}

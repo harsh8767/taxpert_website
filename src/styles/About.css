@@ -1,0 +1,267 @@
+/* ═══════════════════════════════════════════
+   ABOUT SECTION — dark background, two-column
+═══════════════════════════════════════════ */
+.About {
+  background: linear-gradient(to bottom, #fff 0%, #3183ae 100%);
+  padding: 4rem 2rem 1px;
+  overflow: visible;
+}
+
+/* Grid: left content | thin divider | right photo */
+.About-container {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 3px 1fr;
+  align-items: stretch;
+  min-height: 520px;
+  position: relative;
+     background: linear-gradient( 180deg, #f8fafc 40%, #f8fafc 100% );
+  border-radius: 20px;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.35);
+  /* overflow into the Services section below */
+  margin-bottom: -80px;
+  z-index: 2;
+}
+
+/* ── LEFT ── */
+.About-left {
+  padding: 4rem 3.5rem 3rem 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.75rem;
+  position: relative;
+}
+
+/* Eyebrow — "— ABOUT TAXPERTS" */
+.About-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #760303;
+  text-transform: uppercase;
+}
+
+.About-eyebrow-line {
+  display: inline-block;
+  width: 36px;
+  height: 2px;
+  background: #f97316;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* Giant two-line heading */
+.About-heading {
+  display: flex;
+  flex-direction: column;
+  line-height: 0.9;
+  gap: 0.1rem;
+}
+
+.About-heading-white {
+  font-size: clamp(4rem, 8vw, 7rem);
+  font-weight: 900;
+  color: #760303;
+  letter-spacing: -2px;
+  line-height: 1;
+}
+
+.About-heading-orange {
+  font-size: clamp(4rem, 8vw, 7rem);
+  font-weight: 900;
+  color: #f97316;
+  letter-spacing: -2px;
+  line-height: 1;
+}
+
+/* Description */
+.About-description {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: #760303;
+  max-width: 460px;
+  margin: 0;
+}
+
+.About-highlight {
+  color: #f97316;
+  font-weight: 600;
+}
+
+/* Orange horizontal rule at bottom of left panel */
+.About-bottom-rule {
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, #f97316 0%, transparent 100%);
+  border-radius: 2px;
+  margin-top: auto;
+}
+
+/* ── VERTICAL DIVIDER ── */
+.About-divider {
+  width: 3px;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    #f97316 20%,
+    #f97316 80%,
+    transparent 100%
+  );
+  align-self: stretch;
+}
+
+/* ── RIGHT — photo ── */
+.About-right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.About-image-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 940px;
+  /* Rounded top-left & bottom-right, sharp top-right & bottom-left */
+  border-radius: 120px 12px 80px 12px;
+  overflow: hidden;
+}
+
+/* Dark gradient scrim behind the overlay text */
+.About-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 35, 24, 0) 40%,
+    rgba(15, 35, 24, 0.533) 100%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+
+.About-text {
+  position: absolute;
+  left: 50%;
+  bottom: 2.5rem;
+  transform: translateX(-50%);
+  width: 100%;
+  padding: 0 2rem;
+  text-align: center;
+  color: #ffffff;
+  z-index: 2;
+}
+
+.About-text-content {
+  max-width: 100%;
+}
+
+.About-text-content h2 {
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  line-height: 1.4;
+  margin: 0;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.About-image {
+  width: 100%;
+  height: 550px;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.About-image-wrap:hover .About-image {
+  transform: scale(1.04);
+}
+
+/* Orange corner accent — bottom-right inside the image */
+.About-image-corner {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  width: 80px;
+  height: 80px;
+  border-bottom: 4px solid #f97316;
+  border-right: 4px solid #f97316;
+  border-radius: 0 0 60px 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .About-container {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+    margin-bottom: -60px;
+  }
+
+  .About-divider {
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent 0%, #f97316 30%, #f97316 70%, transparent 100%);
+  }
+
+  .About-left {
+    padding: 3rem 2rem 2rem;
+  }
+
+  .About-right {
+    padding: 2rem 2rem 3rem;
+  }
+
+  .About-image {
+    height: 360px;
+  }
+}
+
+@media (max-width: 640px) {
+  .About {
+    padding: 2.5rem 1rem 0;
+  }
+
+  .About-container {
+    margin-bottom: -40px;
+  }
+
+  .About-left {
+    padding: 2.5rem 1.5rem 1.5rem;
+    gap: 1.25rem;
+  }
+
+  .About-heading-white,
+  .About-heading-orange {
+    font-size: 3.5rem;
+  }
+
+  .About-description {
+    font-size: 0.875rem;
+  }
+
+  .About-image {
+    height: 280px;
+  }
+
+  .About-text {
+    bottom: 1.25rem;
+    padding: 0 1rem;
+  }
+
+  .About-text-content h2 {
+    letter-spacing: 0.5px;
+  }
+
+  .About-image-wrap {
+    border-radius: 60px 8px 40px 8px;
+  }
+}

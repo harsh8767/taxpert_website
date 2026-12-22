@@ -1,0 +1,55 @@
+.Insights {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.Insights main {
+  flex: 1;
+}
+
+.Insights-hero {
+  background: linear-gradient(135deg, #1e3a8a 0%, #f97316 100%);
+  color: #ffffff;
+  padding: 8rem 2rem 4rem;
+  text-align: center;
+}
+
+.Insights-hero-title {
+  font-size: 3rem;
+  font-weight: 800;
+  margin: 0 0 1rem;
+}
+
+.Insights-hero-subtitle {
+  font-size: 1.25rem;
+  color: #e0e7ff;
+  margin: 0;
+}
+
+.Insights-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.Insights-coming-soon {
+  font-size: 2rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .Insights-hero {
+    padding: 7rem 1.5rem 3rem;
+  }
+
+  .Insights-hero-title {
+    font-size: 2rem;
+  }
+
+  .Insights-hero-subtitle {
+    font-size: 1rem;
+  }
+}

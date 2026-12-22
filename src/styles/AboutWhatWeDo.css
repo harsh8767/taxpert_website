@@ -1,0 +1,152 @@
+/* ═══════════════════════════════════════════
+   WHAT WE DO — centred title + 3 coloured cards
+═══════════════════════════════════════════ */
+.AboutWWD {
+  background: #f9fafb;
+  padding: 5rem 2rem 4rem;
+}
+
+.AboutWWD-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+/* Centred heading */
+.AboutWWD-title {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 800;
+  color: #111827;
+  margin: 0;
+  text-align: center;
+}
+
+/* 3-column card grid */
+.AboutWWD-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  width: 100%;
+}
+
+/* Base card */
+.AboutWWD-card {
+  border-radius: 0.75rem;
+  padding: 1.75rem 1.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.AboutWWD-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+}
+
+/* Colour variants — matching reference */
+.AboutWWD-card--navy   { background: #3d4f7c; }
+.AboutWWD-card--tan    { background: #b5a99a; }
+.AboutWWD-card--orange { background: #e07354; }
+
+/* Top row: icon circle + label */
+.AboutWWD-card-top {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.AboutWWD-card-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.AboutWWD-card-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+/* Description */
+.AboutWWD-card-desc {
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.88);
+  margin: 0;
+  flex: 1;
+}
+
+/* "Learn More" link */
+.AboutWWD-card-link {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-decoration: none;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.5);
+  padding-bottom: 2px;
+  align-self: flex-start;
+  transition: border-color 0.2s, opacity 0.2s;
+}
+
+.AboutWWD-card-link:hover {
+  border-color: #ffffff;
+  opacity: 0.85;
+}
+
+/* Bottom CTA button */
+.AboutWWD-cta-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+
+.AboutWWD-cta-btn {
+  display: inline-block;
+  background: #1e3a8a;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.9rem 2.5rem;
+  border-radius: 0.4rem;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.AboutWWD-cta-btn:hover {
+  background: #f97316;
+  transform: translateY(-2px);
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .AboutWWD-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .AboutWWD {
+    padding: 3.5rem 1.25rem 3rem;
+  }
+}
+
+@media (max-width: 540px) {
+  .AboutWWD-title {
+    font-size: 1.5rem;
+  }
+}

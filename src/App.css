@@ -1,0 +1,6 @@
+/* App-level layout helpers kept cleanly compatible with Tailwind v4 layers */
+@layer base {
+  main {
+    min-height: 60vh;
+  }
+}

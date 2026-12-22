@@ -1,0 +1,42 @@
+.TeamPage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.TeamPage main {
+  flex: 1;
+}
+
+.TeamPage-hero {
+  background: linear-gradient(135deg, #1e3a8a 0%, #f97316 100%);
+  color: #ffffff;
+  padding: 8rem 2rem 4rem;
+  text-align: center;
+}
+
+.TeamPage-hero-title {
+  font-size: 3rem;
+  font-weight: 800;
+  margin: 0 0 1rem;
+}
+
+.TeamPage-hero-subtitle {
+  font-size: 1.25rem;
+  color: #e0e7ff;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .TeamPage-hero {
+    padding: 7rem 1.5rem 3rem;
+  }
+
+  .TeamPage-hero-title {
+    font-size: 2rem;
+  }
+
+  .TeamPage-hero-subtitle {
+    font-size: 1rem;
+  }
+}

@@ -1,0 +1,263 @@
+/* ═══════════════════════════════════════════
+   ABOUT MISSION & VISION
+   — dark blue photo panel + stats strip
+═══════════════════════════════════════════ */
+
+/* ── TOP PANEL ── */
+.AboutMission-panel {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  padding: 4rem 2rem 3rem;
+}
+
+/* Deep blue overlay matching reference */
+.AboutMission-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(13, 42, 115, 0.88);
+  z-index: 0;
+}
+
+.AboutMission-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+/* Heading row */
+.AboutMission-heading-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Eyebrow — "OUR MISSION & VISION ——" */
+.AboutMission-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #93c5fd;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.AboutMission-eyebrow-line {
+  display: inline-block;
+  width: 48px;
+  height: 2px;
+  background: #f97316;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.AboutMission-heading {
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.25;
+  max-width: 700px;
+}
+
+/* Three-column row */
+.AboutMission-row {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr 1.1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+/* ── Video thumbnail ── */
+.AboutMission-thumb {
+  position: relative;
+  border-radius: 0.875rem;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.AboutMission-thumb-img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.75);
+  transition: filter 0.3s ease;
+}
+
+.AboutMission-thumb:hover .AboutMission-thumb-img {
+  filter: brightness(0.6);
+}
+
+/* Play button centred on thumb */
+.AboutMission-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  color: #1e3a8a;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, transform 0.2s;
+  padding-left: 3px; /* optical centering for play icon */
+}
+
+.AboutMission-play:hover {
+  background: #f97316;
+  color: #ffffff;
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+/* ── Vision / Mission cards ── */
+.AboutMission-card {
+  background: rgba(255, 255, 255, 0.97);
+  border-radius: 0.75rem;
+  padding: 1.75rem 1.5rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  position: relative;
+}
+
+.AboutMission-card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 0.5rem;
+  background: #e0e7ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1e3a8a;
+  flex-shrink: 0;
+}
+
+.AboutMission-card-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #111827;
+  margin: 0;
+}
+
+.AboutMission-card-body {
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: #4b5563;
+  margin: 0;
+  flex: 1;
+}
+
+/* Orange bottom rule on each card */
+.AboutMission-card-rule {
+  display: block;
+  height: 3px;
+  width: 48px;
+  background: #f97316;
+  border-radius: 2px;
+  margin-top: 0.5rem;
+}
+
+/* ── STATS STRIP ── */
+.AboutMission-stats {
+  background: #1a4fa0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.AboutMission-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 2rem 1rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.15);
+  text-align: center;
+}
+
+.AboutMission-stat:last-child {
+  border-right: none;
+}
+
+.AboutMission-stat-number {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.1rem;
+}
+
+.AboutMission-stat-sup {
+  font-size: 0.9rem;
+  color: #f97316;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.AboutMission-stat-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.75);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .AboutMission-row {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .AboutMission-thumb-img {
+    height: 220px;
+  }
+
+  .AboutMission-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .AboutMission-stat:nth-child(2) {
+    border-right: none;
+  }
+
+  .AboutMission-stat {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .AboutMission-stat:nth-child(3),
+  .AboutMission-stat:nth-child(4) {
+    border-bottom: none;
+  }
+}
+
+@media (max-width: 540px) {
+  .AboutMission-panel {
+    padding: 3rem 1.25rem 2.5rem;
+  }
+
+  .AboutMission-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .AboutMission-stat-number {
+    font-size: 1.9rem;
+  }
+}

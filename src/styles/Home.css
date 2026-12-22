@@ -1,0 +1,16 @@
+.Home {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.Home main {
+  flex: 1;
+}
+
+/* About card overlaps the Services section below it */
+.Home .About {
+  position: relative;
+  z-index: 2;
+  margin-bottom: -4rem;
+}

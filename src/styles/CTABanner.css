@@ -1,0 +1,95 @@
+.CTABanner {
+  position: relative;
+  padding: 0rem 0rem;
+  overflow: hidden;
+}
+
+.CTABanner-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+  z-index: 0;
+}
+
+.CTABanner-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.CTABanner-content {
+  max-width: 800px;
+  flex: 1;
+  padding: 2rem;
+}
+
+.CTABanner-title {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 2rem;
+  line-height: 1.2;
+}
+
+.CTABanner-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: linear-gradient(135deg, #f97316 0%, #ea6c08 100%);
+  color: #ffffff;
+  padding: 1.25rem 2.5rem;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.1rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.CTABanner-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(249, 115, 22, 0.4);
+}
+
+.CTABanner-image-container {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.CTABanner-image {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .CTABanner {
+    padding: 3rem 1.5rem;
+  }
+
+  .CTABanner-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .CTABanner-title {
+    font-size: 1.8rem;
+  }
+
+  .CTABanner-btn {
+    justify-content: center;
+  }
+
+  .CTABanner-image-container {
+    justify-content: center;
+  }
+}
+
+
