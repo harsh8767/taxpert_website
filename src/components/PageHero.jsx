@@ -9,7 +9,7 @@ const PageHero = ({ eyebrow, title, italicTitle, subtitle, watermark }) => (
           {watermark}
         </span>
       )}
-      {eyebrow && <p className="relative z-10 tx-kicker tx-kicker--light mb-4 sm:mb-5">{eyebrow}</p>}
+      {eyebrow && <p className="relative z-10 tx-kicker tx-kicker--light tx-kicker--static mb-4 sm:mb-5">{eyebrow}</p>}
       <h1 className="relative z-10 tx-display text-[2.15rem] sm:text-5xl lg:text-[3.75rem] max-w-3xl">
         {title}
         {italicTitle && (

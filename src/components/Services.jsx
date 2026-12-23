@@ -78,9 +78,9 @@ const Services = ({ showExhibitions = true }) => {
 
         {/* Staggered Exhibition Gallery (container-query responsive) */}
         {showExhibitions && (
-          <div className="tx-cq-exhibit grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-8 mb-10 sm:mb-16">
+          <div className="tx-exhibit-grid tx-cq-exhibit grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-8 mb-10 sm:mb-16">
             {FEATURE_EXHIBITIONS.map((card, i) => (
-              <Reveal key={card.slug} delay={i * 90}>
+              <Reveal key={card.slug} delay={i * 90} className="tx-exhibit-card">
                 <button
                   type="button"
                   onClick={() => jumpToPractice(card.tabIndex)}
@@ -89,7 +89,7 @@ const Services = ({ showExhibitions = true }) => {
                   }`}
                 >
                   <div
-                    className={`tx-ratio-service p-2 border border-[var(--rule)] bg-[var(--paper)] transition-colors duration-300 group-hover:border-[var(--copper)] ${
+                    className={`tx-exhibit-frame tx-ratio-service p-2 border border-[var(--rule)] bg-[var(--paper)] ${
                       card.arched ? 'rounded-t-[150px] rounded-b-[6px]' : 'rounded-[6px]'
                     }`}
                   >
@@ -111,8 +111,9 @@ const Services = ({ showExhibitions = true }) => {
                       <h3 className="tx-serif text-[21px] text-[var(--navy)] group-hover:text-[var(--copper-text)] transition-colors">
                         {card.title}
                       </h3>
-                      <span className="tx-serif italic text-[19px] text-[var(--copper-text)]">
+                      <span className="inline-flex items-center gap-1.5 tx-serif italic text-[19px] text-[var(--copper-text)]">
                         {card.num}
+                        <span className="tx-exhibit-arrow text-[15px] not-italic" aria-hidden="true">→</span>
                       </span>
                     </div>
                     <p className="text-[13.5px] leading-relaxed text-[var(--slate)]">
@@ -130,7 +131,7 @@ const Services = ({ showExhibitions = true }) => {
           ref={explorerRef}
           className={showExhibitions ? 'pt-8 sm:pt-11 border-t border-[var(--rule)] scroll-mt-24' : ''}
         >
-          <p className="tx-kicker mb-4 sm:mb-5">Full Service Directory · 29+ Deliverables</p>
+          <p className="tx-kicker tx-kicker--static mb-4 sm:mb-5">Full Service Directory · 29+ Deliverables</p>
 
           <div className="relative mb-5 sm:mb-6 -mx-4 sm:mx-0">
             <div ref={scrollerRef} className="overflow-x-auto tx-no-scrollbar pb-1 px-4 pr-10 sm:px-0 sm:pr-0">
@@ -208,7 +209,7 @@ const Services = ({ showExhibitions = true }) => {
               {activeService.items.map((item) => (
                 <div
                   key={item}
-                  className="rounded-xl bg-[var(--paper)] border border-[var(--rule)] px-4 py-3.5 text-[13px] text-[var(--navy)] flex items-start gap-2.5 leading-snug"
+                  className="tx-chip-hover rounded-xl bg-[var(--paper)] border border-[var(--rule)] px-4 py-3.5 text-[13px] text-[var(--navy)] flex items-start gap-2.5 leading-snug"
                 >
                   <Check size={15} className="text-[var(--copper-text)] shrink-0 mt-0.5" />
                   <span>{item}</span>

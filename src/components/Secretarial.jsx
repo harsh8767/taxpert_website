@@ -12,10 +12,10 @@ const Secretarial = () => {
       className="tx-section-pad bg-[var(--paper-2)] border-b border-[var(--rule)]"
     >
       <div className="tx-container grid grid-cols-1 lg:grid-cols-[0.78fr_1.22fr] gap-10 lg:gap-14 xl:gap-20 items-start">
-        <Reveal>
-          <p className="tx-kicker mb-4">Corporate Compliances</p>
+        <Reveal className="lg:sticky lg:top-28">
+          <p className="tx-kicker mb-4">Corporate Compliance</p>
           <h2 className="tx-display tx-section-title text-[var(--navy)]">
-            Compliances &amp;{' '}
+            Compliance &amp;{' '}
             <em className="italic text-[var(--copper-text)]">Secretarial.</em>
           </h2>
           <p className="text-[15px] leading-[1.72] text-[var(--slate)] mt-4 max-w-md">
@@ -40,10 +40,10 @@ const Secretarial = () => {
                   type="button"
                   onClick={() => setOpenIdx(isOpen ? -1 : idx)}
                   aria-expanded={isOpen}
-                  className="w-full px-4 sm:px-6 py-4 min-h-[58px] sm:min-h-[60px] flex items-center justify-between gap-3 sm:gap-4 text-left hover:bg-[var(--paper-2)]/70 transition-colors cursor-pointer"
+                  className="tx-acc-trigger w-full px-4 sm:px-6 py-4 min-h-[58px] sm:min-h-[60px] flex items-center justify-between gap-3 sm:gap-4 text-left hover:bg-[var(--paper-2)]/70 transition-colors cursor-pointer"
                 >
                   <span className="flex items-center gap-3 sm:gap-3.5 min-w-0">
-                    <span className="tx-serif italic text-[18px] sm:text-[19px] text-[var(--copper-text)] shrink-0">
+                    <span className="tx-acc-num tx-serif italic text-[18px] sm:text-[19px] text-[var(--copper-text)] shrink-0">
                       {group.num}
                     </span>
                     <span className="tx-serif text-[16px] sm:text-[18px] text-[var(--navy)] leading-snug">

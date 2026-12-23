@@ -32,7 +32,7 @@ const Home = () => (
           <Reveal>
             <Link
               to="/industries"
-              className="group block rounded-2xl bg-[var(--ivory)] border border-[var(--rule)] p-6 sm:p-8 hover:border-[var(--copper)] transition-colors"
+              className="tx-card-hover group block rounded-2xl bg-[var(--ivory)] border border-[var(--rule)] p-6 sm:p-8"
             >
               <span className="tx-mono text-[10.5px] uppercase tracking-[0.16em] text-[var(--copper-text)] font-bold">
                 Industries · Coming Soon
@@ -44,7 +44,7 @@ const Home = () => (
                 Dedicated sector advisory guides for real estate, startups, MSMEs &amp;
                 established enterprises.
               </p>
-              <span className="inline-flex items-center gap-1.5 text-[12px] uppercase tracking-[0.14em] font-semibold text-[var(--navy)] group-hover:text-[var(--copper-text)]">
+              <span className="tx-arrow-nudge inline-flex items-center gap-1.5 text-[12px] uppercase tracking-[0.14em] font-semibold text-[var(--navy)] group-hover:text-[var(--copper-text)]">
                 Explore <ArrowRight size={14} />
               </span>
             </Link>
@@ -53,7 +53,7 @@ const Home = () => (
           <Reveal delay={90}>
             <Link
               to="/insights"
-              className="group block rounded-2xl bg-[var(--ivory)] border border-[var(--rule)] p-6 sm:p-8 hover:border-[var(--copper)] transition-colors"
+              className="tx-card-hover group block rounded-2xl bg-[var(--ivory)] border border-[var(--rule)] p-6 sm:p-8"
             >
               <span className="tx-mono text-[10.5px] uppercase tracking-[0.16em] text-[var(--copper-text)] font-bold">
                 Insights · Coming Soon
@@ -65,7 +65,7 @@ const Home = () => (
                 Timely GST, Direct Tax, MahaRERA updates, due-date calendars and industry
                 commentary.
               </p>
-              <span className="inline-flex items-center gap-1.5 text-[12px] uppercase tracking-[0.14em] font-semibold text-[var(--navy)] group-hover:text-[var(--copper-text)]">
+              <span className="tx-arrow-nudge inline-flex items-center gap-1.5 text-[12px] uppercase tracking-[0.14em] font-semibold text-[var(--navy)] group-hover:text-[var(--copper-text)]">
                 Read More <ArrowRight size={14} />
               </span>
             </Link>

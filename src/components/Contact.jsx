@@ -72,7 +72,7 @@ const Contact = () => {
             </div>
           </div>
 
-          <div className="rounded-2xl bg-[var(--ivory)] border border-[var(--rule)] p-5 flex items-start gap-3.5">
+          <div className="tx-card-hover rounded-2xl bg-[var(--ivory)] border border-[var(--rule)] p-5 flex items-start gap-3.5">
             <MapPin size={19} className="text-[var(--copper-text)] shrink-0 mt-0.5" />
             <div>
               <h3 className="text-[10.5px] uppercase tracking-[0.16em] font-bold text-[var(--copper-text)] mb-1">
@@ -89,7 +89,7 @@ const Contact = () => {
             </div>
           </div>
 
-          <div className="rounded-2xl bg-[var(--ivory)] border border-[var(--rule)] p-5 flex items-start gap-3.5">
+          <div className="tx-card-hover rounded-2xl bg-[var(--ivory)] border border-[var(--rule)] p-5 flex items-start gap-3.5">
             <Phone size={19} className="text-[var(--copper-text)] shrink-0 mt-0.5" />
             <div>
               <h3 className="text-[10.5px] uppercase tracking-[0.16em] font-bold text-[var(--copper-text)] mb-1">
@@ -109,7 +109,7 @@ const Contact = () => {
             </div>
           </div>
 
-          <div className="rounded-2xl bg-[var(--ivory)] border border-[var(--rule)] p-5 flex items-start gap-3.5">
+          <div className="tx-card-hover rounded-2xl bg-[var(--ivory)] border border-[var(--rule)] p-5 flex items-start gap-3.5">
             <Mail size={19} className="text-[var(--copper-text)] shrink-0 mt-0.5" />
             <div className="min-w-0">
               <h3 className="text-[10.5px] uppercase tracking-[0.16em] font-bold text-[var(--copper-text)] mb-1">
@@ -129,7 +129,7 @@ const Contact = () => {
                     target="_blank"
                     rel="noreferrer"
                     aria-label={s.label}
-                    className="w-11 h-11 sm:w-10 sm:h-10 rounded-full border border-[var(--rule)] bg-[var(--paper)] inline-flex items-center justify-center text-[12px] font-bold text-[var(--navy)] hover:bg-[var(--navy)] hover:text-white hover:border-[var(--navy)] transition-colors"
+                    className="w-11 h-11 sm:w-10 sm:h-10 rounded-full border border-[var(--rule)] bg-[var(--paper)] inline-flex items-center justify-center text-[12px] font-bold text-[var(--navy)] hover:bg-[var(--navy)] hover:text-white hover:border-[var(--navy)] lg:hover:-translate-y-0.5 transition-all"
                   >
                     {s.short}
                   </a>

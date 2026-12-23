@@ -32,7 +32,7 @@ const AboutStory = () => (
           <Reveal
             key={p.num}
             delay={idx * 80}
-            className="rounded-2xl bg-[var(--ivory)] border border-[var(--rule)] p-5 sm:p-7 hover:border-[var(--copper)] transition-colors"
+            className="tx-card-hover rounded-2xl bg-[var(--ivory)] border border-[var(--rule)] p-5 sm:p-7"
           >
             <div className="tx-serif italic text-2xl text-[var(--copper-text)]">{p.num}</div>
             <h3 className="tx-serif text-xl text-[var(--navy)] mt-3 mb-2">{p.title}</h3>

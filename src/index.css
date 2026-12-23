@@ -289,6 +289,27 @@
   height: 1px;
   background: var(--copper);
   flex-shrink: 0;
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 680ms var(--ease-editorial) 120ms;
+}
+
+.tx-hero-live .tx-kicker::before,
+.tx-reveal.is-in .tx-kicker::before,
+.tx-kicker--static::before {
+  transform: scaleX(1);
+}
+
+/* Optional subtle hairline divider draw inside revealed sections */
+.tx-rule-draw {
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 760ms var(--ease-editorial) 140ms;
+}
+
+.tx-reveal.is-in .tx-rule-draw,
+.tx-hero-live .tx-rule-draw {
+  transform: scaleX(1);
 }
 
 .tx-kicker--light {
@@ -386,9 +407,21 @@
   transition: color 220ms ease, gap 220ms var(--ease-editorial), border-color 220ms ease;
 }
 
-.tx-link-hair:hover {
-  color: var(--copper-text);
-  gap: 0.75rem;
+.tx-link-hair svg,
+.tx-btn-copper svg {
+  transition: transform 260ms var(--ease-editorial);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tx-link-hair:hover {
+    color: var(--copper-text);
+    gap: 0.75rem;
+  }
+
+  .tx-link-hair:hover svg,
+  .tx-btn-copper:hover svg {
+    transform: translateX(4px);
+  }
 }
 
 .tx-link-hair--light {
@@ -396,8 +429,88 @@
   border-bottom-color: var(--copper-soft);
 }
 
-.tx-link-hair--light:hover {
-  color: var(--copper-soft);
+@media (hover: hover) and (pointer: fine) {
+  .tx-link-hair--light:hover {
+    color: var(--copper-soft);
+  }
+}
+
+/* #1 Animated underline draw for header nav links */
+.tx-nav-link {
+  position: relative;
+}
+
+.tx-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: var(--copper-soft);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 300ms var(--ease-editorial);
+}
+
+.tx-nav-link[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tx-nav-link:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+/* #2 + #5 Double-frame brass elevation + subtle gallery focus-dim */
+.tx-exhibit-grid .tx-exhibit-card {
+  transition: opacity 280ms ease;
+}
+
+.tx-exhibit-frame {
+  transition: border-color 300ms ease, box-shadow 340ms var(--ease-editorial), transform 340ms var(--ease-editorial);
+}
+
+.tx-exhibit-arrow {
+  display: inline-block;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 260ms ease, transform 280ms var(--ease-editorial);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tx-exhibit-grid:hover .tx-exhibit-card:not(:hover) {
+    opacity: 0.8;
+  }
+
+  .tx-exhibit-card:hover .tx-exhibit-frame {
+    border-color: var(--copper);
+    transform: translateY(-4px);
+    box-shadow: 0 22px 38px -22px rgba(10, 27, 46, 0.45), inset 0 0 0 1px rgba(200, 111, 45, 0.28);
+  }
+
+  .tx-exhibit-card:hover .tx-exhibit-arrow {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* #4 Row spotlight for Secretarial accordions */
+.tx-acc-num {
+  display: inline-block;
+  transition: transform 280ms var(--ease-editorial), color 220ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tx-acc-trigger:hover .tx-acc-num {
+    transform: translateX(4px);
+    color: var(--copper);
+  }
+
+  .tx-acc-item[data-open="false"] .tx-acc-trigger:hover .tx-acc-plus {
+    transform: rotate(90deg);
+  }
 }
 
 /* Masked Hero Reveal (extra descender/italic padding prevents WebKit clipping) */
@@ -610,10 +723,119 @@
   }
 }
 
+/* Smooth 240ms route transition (GPU-only fade + subtle rise) */
+@keyframes txPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tx-page-enter {
+  animation: txPageEnter 240ms var(--ease-editorial) both;
+}
+
+/* Unified reusable quiet-luxury card hover (desktop pointers only) */
+.tx-card-hover {
+  transition: border-color 260ms ease, box-shadow 320ms var(--ease-editorial), transform 320ms var(--ease-editorial);
+}
+
+.tx-arrow-nudge svg {
+  transition: transform 260ms var(--ease-editorial);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tx-card-hover:hover {
+    border-color: var(--copper);
+    transform: translateY(-3px);
+    box-shadow: 0 18px 34px -22px rgba(10, 27, 46, 0.38);
+  }
+
+  .tx-card-hover:hover .tx-arrow-nudge svg {
+    transform: translateX(4px);
+  }
+}
+
+/* Service deliverable chip hover wash */
+.tx-chip-hover {
+  transition: background-color 200ms ease, border-color 220ms ease;
+}
+
+.tx-chip-hover svg {
+  transition: transform 220ms var(--ease-editorial);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tx-chip-hover:hover {
+    background-color: var(--paper-2);
+    border-color: rgba(200, 111, 45, 0.45);
+  }
+
+  .tx-chip-hover:hover svg {
+    transform: translateX(2px);
+  }
+}
+
+/* Team gallery sibling focus-dim + monogram ring glow */
+.tx-team-grid .tx-team-card {
+  transition: opacity 280ms ease, transform 300ms var(--ease-editorial);
+}
+
+.tx-monogram-ring {
+  transition: transform 300ms var(--ease-editorial), border-color 260ms ease, box-shadow 280ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tx-team-grid:hover .tx-team-card:not(:hover) {
+    opacity: 0.82;
+  }
+
+  .tx-team-card:hover .tx-monogram-ring {
+    transform: scale(1.06);
+    border-color: var(--copper-soft);
+    box-shadow: 0 0 0 5px rgba(230, 173, 120, 0.14);
+  }
+}
+
+/* Footer link animated underline draw */
+.tx-footer-link {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 2px;
+}
+
+.tx-footer-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--copper-soft);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 260ms var(--ease-editorial);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tx-footer-link:hover::after {
+    transform: scaleX(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .tx-page-enter {
+    animation: none !important;
+  }
   .tx-mask > span,
-  .tx-reveal {
+  .tx-reveal,
+  .tx-kicker::before,
+  .tx-rule-draw {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;

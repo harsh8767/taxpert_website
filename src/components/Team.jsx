@@ -23,12 +23,12 @@ const Team = () => (
         </p>
       </Reveal>
 
-      <div className="tx-cq-team tx-portrait-grid-2 relative z-10 grid grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-4 gap-x-3.5 gap-y-7 sm:gap-6 lg:gap-7">
+      <div className="tx-team-grid tx-cq-team tx-portrait-grid-2 relative z-10 grid grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-4 gap-x-3.5 gap-y-7 sm:gap-6 lg:gap-7">
         {TEAM_MEMBERS.map((member, idx) => (
           <Reveal
             key={member.name}
             delay={idx * 80}
-            className="group transition-transform duration-300 lg:hover:-translate-y-1"
+            className="tx-team-card group lg:hover:-translate-y-1"
           >
             {/* Vaulted arch studio frame (native 3:4 matches studio portraits — zero cropping) */}
             <div className="tx-ratio-portrait p-1.5 sm:p-2 border border-[var(--rule)] bg-[var(--paper)] rounded-t-[170px] rounded-b-[10px] mb-3 sm:mb-4 transition-colors duration-300 group-hover:border-[var(--copper)]">
@@ -56,7 +56,7 @@ const Team = () => (
                     background: 'radial-gradient(circle at 50% 42%, #132c48 0%, #071423 100%)',
                   }}
                 >
-                  <div className="w-14 h-14 sm:w-[70px] sm:h-[70px] rounded-full border border-[#e6ad78]/60 flex items-center justify-center tx-serif text-[20px] sm:text-[25px] text-[var(--copper-soft)] shrink-0">
+                  <div className="tx-monogram-ring w-14 h-14 sm:w-[70px] sm:h-[70px] rounded-full border border-[#e6ad78]/60 flex items-center justify-center tx-serif text-[20px] sm:text-[25px] text-[var(--copper-soft)] shrink-0">
                     {member.initials}
                   </div>
                   <div className="tx-mono text-[8.5px] min-[380px]:text-[9px] sm:text-[10px] uppercase tracking-[0.1em] min-[380px]:tracking-[0.14em] sm:tracking-[0.18em] text-[#b9c9da] leading-snug min-h-[2.6em] flex items-start justify-center">

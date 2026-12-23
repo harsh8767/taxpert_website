@@ -10,6 +10,7 @@ const Header = () => {
   const [drawerState, setDrawerState] = useState({ open: false, path: pathname });
   const [servicesState, setServicesState] = useState({ open: false, path: pathname });
   const [drawerServicesState, setDrawerServicesState] = useState({ open: false, path: pathname });
+  const [activeSection, setActiveSection] = useState('/');
   const drawerOpen = drawerState.open && drawerState.path === pathname;
   const servicesOpen = servicesState.open && servicesState.path === pathname;
   const drawerServicesOpen =
@@ -103,8 +104,39 @@ const Header = () => {
     };
   }, [drawerOpen]);
 
-  const isActive = (target) =>
-    target === '/' ? pathname === '/' : pathname.startsWith(target);
+  // Active Nav Spy on Home page: highlight header link matching the section in view
+  useEffect(() => {
+    if (pathname !== '/') return undefined;
+    const sectionMap = [
+      { id: 'aboutUs', target: '/about' },
+      { id: 'services', target: '/services' },
+      { id: 'team', target: '/team' },
+      { id: 'contact', target: '/contact' },
+    ];
+    const onScroll = () => {
+      if (window.scrollY < 260) {
+        setActiveSection('/');
+        return;
+      }
+      const probe = window.scrollY + Math.min(260, window.innerHeight * 0.35);
+      let current = '/';
+      for (const item of sectionMap) {
+        const el = document.getElementById(item.id);
+        if (el && el.offsetTop <= probe) {
+          current = item.target;
+        }
+      }
+      setActiveSection(current);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [pathname]);
+
+  const isActive = (target) => {
+    if (pathname === '/') return activeSection === target;
+    return target === '/' ? false : pathname.startsWith(target);
+  };
 
   return (
     <>
@@ -190,10 +222,11 @@ const Header = () => {
               <Link
                 key={item.to}
                 to={item.to}
-                className={`py-2 border-b whitespace-nowrap transition-colors ${
+                data-active={isActive(item.to) ? 'true' : 'false'}
+                className={`tx-nav-link py-2 whitespace-nowrap transition-colors ${
                   isActive(item.to)
-                    ? 'text-[var(--copper-soft)] border-[var(--copper-soft)]'
-                    : 'border-transparent hover:text-[var(--copper-soft)]'
+                    ? 'text-[var(--copper-soft)]'
+                    : 'hover:text-[var(--copper-soft)]'
                 }`}
               >
                 {item.label}
@@ -206,10 +239,11 @@ const Header = () => {
                 type="button"
                 onClick={() => setServicesOpen((v) => !v)}
                 aria-expanded={servicesOpen}
-                className={`inline-flex items-center gap-1 py-2 border-b whitespace-nowrap uppercase tracking-[0.17em] transition-colors cursor-pointer ${
+                data-active={isActive('/services') ? 'true' : 'false'}
+                className={`tx-nav-link inline-flex items-center gap-1 py-2 whitespace-nowrap uppercase tracking-[0.17em] transition-colors cursor-pointer ${
                   isActive('/services')
-                    ? 'text-[var(--copper-soft)] border-[var(--copper-soft)]'
-                    : 'border-transparent hover:text-[var(--copper-soft)]'
+                    ? 'text-[var(--copper-soft)]'
+                    : 'hover:text-[var(--copper-soft)]'
                 }`}
               >
                 Services
@@ -251,10 +285,11 @@ const Header = () => {
               <Link
                 key={item.to}
                 to={item.to}
-                className={`py-2 border-b whitespace-nowrap transition-colors ${
+                data-active={isActive(item.to) ? 'true' : 'false'}
+                className={`tx-nav-link py-2 whitespace-nowrap transition-colors ${
                   isActive(item.to)
-                    ? 'text-[var(--copper-soft)] border-[var(--copper-soft)]'
-                    : 'border-transparent hover:text-[var(--copper-soft)]'
+                    ? 'text-[var(--copper-soft)]'
+                    : 'hover:text-[var(--copper-soft)]'
                 }`}
               >
                 {item.label}

@@ -41,7 +41,7 @@ const ServicePage = () => {
                     <Reveal
                       key={item}
                       delay={idx * 45}
-                      className="rounded-2xl bg-[var(--ivory)] border border-[var(--rule)] p-4 sm:p-6 flex items-start gap-3 sm:gap-3.5 hover:border-[var(--copper)] transition-colors"
+                      className="tx-card-hover tx-chip-hover rounded-2xl bg-[var(--ivory)] border border-[var(--rule)] p-4 sm:p-6 flex items-start gap-3 sm:gap-3.5"
                     >
                       <span className="w-7 h-7 rounded-full bg-[var(--paper-2)] border border-[var(--rule)] inline-flex items-center justify-center shrink-0">
                         <Check size={14} className="text-[var(--copper-text)]" />

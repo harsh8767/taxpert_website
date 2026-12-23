@@ -64,7 +64,7 @@ const Footer = () => (
                 { label: 'Contact', to: '/contact' },
               ].map((item) => (
                 <li key={item.to}>
-                  <Link to={item.to} className="inline-block py-1 sm:py-0 hover:text-white transition-colors">
+                  <Link to={item.to} className="tx-footer-link py-1 sm:py-0 hover:text-white transition-colors">
                     {item.label}
                   </Link>
                 </li>
@@ -82,7 +82,7 @@ const Footer = () => (
                 <li key={slug}>
                   <Link
                     to={`/services/${slug}`}
-                    className="inline-block py-1 sm:py-0 hover:text-white transition-colors"
+                    className="tx-footer-link py-1 sm:py-0 hover:text-white transition-colors"
                   >
                     {SERVICE_PAGES[slug].title}
                   </Link>

@@ -37,6 +37,24 @@ const ScrollToTop = () => {
   return null;
 };
 
+const AnimatedRoutes = () => {
+  const { pathname } = useLocation();
+  return (
+    <div key={pathname} className="tx-page-enter">
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/services" element={<Services />} />
+        <Route path="/services/:slug" element={<ServicePage />} />
+        <Route path="/team" element={<Team />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/industries" element={<Industries />} />
+        <Route path="/insights" element={<Insights />} />
+      </Routes>
+    </div>
+  );
+};
+
 function App() {
   return (
     <Router>
@@ -47,16 +65,7 @@ function App() {
       <ScrollProgress />
       <ScrollToTop />
       <Suspense fallback={<RouteFallback />}>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/services" element={<Services />} />
-          <Route path="/services/:slug" element={<ServicePage />} />
-          <Route path="/team" element={<Team />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/industries" element={<Industries />} />
-          <Route path="/insights" element={<Insights />} />
-        </Routes>
+        <AnimatedRoutes />
       </Suspense>
       <MobileQuickBar />
     </Router>
