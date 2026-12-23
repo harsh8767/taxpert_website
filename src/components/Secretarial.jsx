@@ -40,13 +40,13 @@ const Secretarial = () => {
                   type="button"
                   onClick={() => setOpenIdx(isOpen ? -1 : idx)}
                   aria-expanded={isOpen}
-                  className="w-full px-5 sm:px-6 py-4.5 min-h-[60px] flex items-center justify-between gap-4 text-left hover:bg-[var(--paper-2)]/70 transition-colors cursor-pointer"
+                  className="w-full px-4 sm:px-6 py-4 min-h-[58px] sm:min-h-[60px] flex items-center justify-between gap-3 sm:gap-4 text-left hover:bg-[var(--paper-2)]/70 transition-colors cursor-pointer"
                 >
-                  <span className="flex items-center gap-3.5 min-w-0">
-                    <span className="tx-serif italic text-[19px] text-[var(--copper-text)] shrink-0">
+                  <span className="flex items-center gap-3 sm:gap-3.5 min-w-0">
+                    <span className="tx-serif italic text-[18px] sm:text-[19px] text-[var(--copper-text)] shrink-0">
                       {group.num}
                     </span>
-                    <span className="tx-serif text-[17px] sm:text-[18px] text-[var(--navy)] leading-snug">
+                    <span className="tx-serif text-[16px] sm:text-[18px] text-[var(--navy)] leading-snug">
                       {group.title}
                     </span>
                   </span>
@@ -58,7 +58,7 @@ const Secretarial = () => {
                 </button>
                 <div className="tx-acc-body">
                   <div className="overflow-hidden">
-                    <ul className="px-5 sm:pl-14 sm:pr-6 pb-5 pt-0.5 space-y-2.5 text-[13.5px] leading-relaxed text-[var(--slate)]">
+                    <ul className="px-4 sm:pl-14 sm:pr-6 pb-5 pt-0.5 space-y-2.5 text-[13.5px] leading-relaxed text-[var(--slate)]">
                       {group.items.map((item) => (
                         <li key={item} className="flex items-start gap-2.5 text-balance">
                           <span className="text-[var(--copper)] font-bold shrink-0">—</span>

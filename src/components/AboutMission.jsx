@@ -8,20 +8,20 @@ const AboutMission = () => (
   >
     <div className="relative z-10 tx-container">
       <span
-        className="tx-watermark tx-watermark--light left-2 lg:left-6 -bottom-24"
+        className="tx-watermark tx-watermark--light left-2 lg:left-6 -bottom-10 sm:-bottom-24"
         aria-hidden="true"
       >
         Ethos
       </span>
-      <Reveal className="relative z-10 max-w-2xl mb-10">
+      <Reveal className="relative z-10 max-w-2xl mb-8 sm:mb-10">
         <p className="tx-kicker tx-kicker--light mb-4">Our Mission &amp; Vision</p>
         <h2 className="tx-display tx-section-title">
-          Discover The Core Principles That <em className="tx-italic-copper">Guide Us.</em>
+          Discover the Core Principles That <em className="tx-italic-copper">Guide Us.</em>
         </h2>
       </Reveal>
 
-      <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-6">
-        <Reveal className="relative overflow-hidden rounded-2xl bg-white/[0.035] border border-[#e6ad78]/25 p-8 sm:p-9 flex flex-col hover:border-[var(--copper-soft)] transition-all duration-300 hover:-translate-y-1">
+      <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+        <Reveal className="relative overflow-hidden rounded-2xl bg-white/[0.035] border border-[#e6ad78]/25 p-6 sm:p-9 flex flex-col hover:border-[var(--copper-soft)] transition-all duration-300 lg:hover:-translate-y-1">
           <span
             className="tx-serif italic text-[46px] leading-none text-[#e6ad78]/25 absolute right-6 top-4 pointer-events-none"
             aria-hidden="true"
@@ -47,7 +47,7 @@ const AboutMission = () => (
 
         <Reveal
           delay={100}
-          className="relative overflow-hidden rounded-2xl bg-white/[0.035] border border-[#e6ad78]/25 p-8 sm:p-9 flex flex-col hover:border-[var(--copper-soft)] transition-all duration-300 hover:-translate-y-1"
+          className="relative overflow-hidden rounded-2xl bg-white/[0.035] border border-[#e6ad78]/25 p-6 sm:p-9 flex flex-col hover:border-[var(--copper-soft)] transition-all duration-300 lg:hover:-translate-y-1"
         >
           <span
             className="tx-serif italic text-[46px] leading-none text-[#e6ad78]/25 absolute right-6 top-4 pointer-events-none"

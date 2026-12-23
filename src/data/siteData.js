@@ -113,7 +113,9 @@ export const CONTACT_INFO = {
   city: 'Pune',
   since: '2010',
   address:
-    'Flat No. 3, B-2, Sn 15/2/1A, Ganesh Complex Sinhgad Rd, Manik Bag, Wadgaon Bk, Pune – 411041',
+    'Flat No. 3, B-2, S.No. 15/2/1A, Ganesh Complex, Sinhagad Road, Manik Baug, Vadgaon Bk., Pune 411041',
+  mapUrl:
+    'https://www.google.com/maps/search/?api=1&query=Flat+No.+3%2C+B-2%2C+S.No.+15%2F2%2F1A%2C+Ganesh+Complex%2C+Sinhagad+Road%2C+Manik+Baug%2C+Vadgaon+Bk.%2C+Pune+411041',
   email: 'acc.vnncopune@gmail.com',
   whatsappNumber: '919028249010',
   phones: [
@@ -169,7 +171,7 @@ export const HERO_SLIDES = [
     line2Em: 'Compliance',
     line2After: '-Driven.',
     description:
-      'We combine deep regulatory knowledge with strategic advisory to keep your business compliant, efficient, and ready for growth.',
+      'We combine deep regulatory knowledge with strategic advisory to keep your business compliant, efficient and ready for growth.',
     cta: 'Explore Our Services',
     ctaLink: '/services',
     secondaryCta: 'Book a Consultation',
@@ -204,28 +206,28 @@ export const SECRETARIAL_GROUPS = [
       'Incorporation of Private Limited, Public Limited, OPC & Section 8 Companies',
       'Incorporation of LLP',
       'Incorporation of Partnership Firm',
-      'Incorporation of Non-profit Association',
-      'Conversion of Proprietorship/LLP/Partnership Firm into Private or Public Limited Companies and vice versa',
+      'Incorporation of Non-Profit Association',
+      'Conversion of a Proprietorship, LLP or Partnership Firm into a Private or Public Limited Company and vice versa',
     ],
   },
   {
     num: '02',
     title: 'Statutory Compliance & MCA Filings',
     items: [
-      'Company Law and Secretarial Compliances',
-      'Filing of Annual Returns with the Ministry of Corporate Affairs (MCA) and related Forms',
+      'Company Law and Secretarial Compliance',
+      'Filing of Annual Returns with the Ministry of Corporate Affairs (MCA) and related forms',
       'Maintenance of Minutes Books, Statutory Registers and other support services',
-      'Compliances relating to Statutory Meeting and Statutory Report',
+      'Compliance relating to Statutory Meetings and Statutory Reports',
     ],
   },
   {
     num: '03',
     title: 'Capital, Shares & Registry',
     items: [
-      'Alteration in the name of company, Authorized & Paid-up Capital and main objects of the company',
-      'Issue / allotment of shares and related compliances',
-      'Transfer of shares between Indians, NRIs and foreign persons',
-      'Change of registered office within the same city, inter-city and inter-state',
+      'Alteration in the name, Authorised & Paid-up Capital and main objects of the company',
+      'Issue / allotment of shares and related compliance',
+      'Transfer of shares between Indian residents, NRIs and foreign nationals',
+      'Change of registered office within the same city, across cities or across states',
     ],
   },
   {
@@ -233,8 +235,8 @@ export const SECRETARIAL_GROUPS = [
     title: 'Directors & Meetings',
     items: [
       'Appointment, resignation and remuneration of Directors',
-      'Compliance relating to meetings of Board of Directors, Shareholders and Creditors',
-      'Convening of Annual General Meeting and reporting of the same',
+      'Compliance relating to meetings of the Board of Directors, Shareholders and Creditors',
+      'Convening of the Annual General Meeting and related reporting',
     ],
   },
   {
@@ -242,8 +244,8 @@ export const SECRETARIAL_GROUPS = [
     title: 'Charges, Reports & Restoration',
     items: [
       'Advising on creation, satisfaction and registration of charges',
-      "Drafting of Director's Report, Corporate Governance Report and Annual Report",
-      'Restoration of Company',
+      "Drafting of Directors' Report, Corporate Governance Report and Annual Report",
+      'Restoration of a Company',
     ],
   },
 ];
@@ -255,7 +257,7 @@ export const TEAM_MEMBERS = [
     name: 'Mr. Vikram Nalawade',
     role: 'Founder & Director',
     credentials: 'MCom, MIFA, CFA',
-    bio: 'Core expertise in Direct Tax, Indirect Taxes, Accounting & Audit Compliances.',
+    bio: 'Core expertise in Direct & Indirect Taxes, Accounting & Audit Compliance.',
   },
   {
     initials: 'SN',
@@ -263,7 +265,7 @@ export const TEAM_MEMBERS = [
     name: 'Mr. Shrikant Nalawade',
     role: 'Director',
     credentials: 'MCom, DTL',
-    bio: 'Expert in Direct Tax, Indirect Taxes, Accounting & Audit Compliances.',
+    bio: 'Expert in Direct & Indirect Taxes, Accounting & Audit Compliance.',
   },
   {
     initials: 'RG',
@@ -276,7 +278,7 @@ export const TEAM_MEMBERS = [
     initials: 'NE',
     name: 'CMA Navnath Ethape',
     role: 'Cost Accountant',
-    credentials: 'ICWAI Member, MCom',
+    credentials: 'ICMAI Member, MCom',
     bio: '7+ years delivering finance & compliance services across India.',
   },
 ];
@@ -312,7 +314,7 @@ export const FEATURE_EXHIBITIONS = [
     tabIndex: 4,
     title: 'Banking & Finance',
     description:
-      'Project reports, term loans, working capital, business loans, construction loans & distressed assets.',
+      'Project reports, term loans, working capital, business loans, construction loans & distressed asset financing.',
     asset: EDITORIAL_IMAGES.bankingColonnade,
     alt: 'Sweeping travertine financial colonnade with brass railings and dramatic daylight',
     arched: true,

@@ -20,7 +20,7 @@ export const SERVICE_PAGES = {
       'Income tax return filing, assessment support, notices, appeals and TDS/TCS compliance for individuals and businesses.',
     items: [
       'Income Tax Return & Consultancy',
-      'Income Tax Assessment, Notices, Appeals & Replies',
+      'Income Tax Assessments, Notices, Appeals & Replies',
       'Capital Gains',
       'TDS/TCS Returns & Refund Consultancy',
       'TRACES Correction Statements & Rectification',
@@ -37,7 +37,7 @@ export const SERVICE_PAGES = {
       'RERA Audit',
       'Certification under RERA',
       'Annual Filing',
-      'Time-to-Time Compliances',
+      'Ongoing & Periodic Compliance',
     ],
   },
   'audit-assurance': {
@@ -70,7 +70,7 @@ export const SERVICE_PAGES = {
       'Working Capital Loan',
       'Business Loan',
       'Construction Loan',
-      'Arrangement for Distressed Assets',
+      'Distressed Asset Restructuring & Financing',
     ],
   },
   'corporate-secretarial': {
@@ -82,9 +82,9 @@ export const SERVICE_PAGES = {
     items: [
       'Incorporation & Conversion (Pvt Ltd, Public Ltd, OPC, Sec 8, LLP)',
       'Statutory Compliance & Annual MCA Filings',
-      'Capital Alteration, Share Allotment & Transfers',
+      'Capital Alteration, Share Allotments & Transfers',
       'Directors, Board Meetings & AGMs',
-      "Creation of Charges, Director's Report & Restoration",
+      "Creation of Charges, Directors' Report & Restoration",
     ],
   },
 };

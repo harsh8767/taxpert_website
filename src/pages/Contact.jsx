@@ -11,7 +11,7 @@ const ContactPage = () => (
         eyebrow="Pune Advisory Desk"
         title="Contact"
         italicTitle="Us."
-        subtitle="Reach our Wadgaon Bk, Pune office directly by phone, email, or WhatsApp consultation inquiry."
+        subtitle="Reach our Vadgaon Bk., Pune office directly by phone, email or WhatsApp."
         watermark="Hello"
       />
       <Contact />

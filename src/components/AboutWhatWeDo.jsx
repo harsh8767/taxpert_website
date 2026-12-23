@@ -39,12 +39,12 @@ const CARDS = [
 ];
 
 const AboutWhatWeDo = () => (
-  <section className="bg-[var(--paper)] border-b border-[var(--rule)] py-16 sm:py-22">
+  <section className="bg-[var(--paper)] border-b border-[var(--rule)] py-12 sm:py-22">
     <div className="tx-container">
-      <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+      <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
         <div>
           <p className="tx-kicker mb-3">Core Focus</p>
-          <h2 className="tx-display text-3xl sm:text-4xl text-[var(--navy)]">
+          <h2 className="tx-display tx-section-title text-[var(--navy)]">
             What We <em className="italic text-[var(--copper-text)]">Do.</em>
           </h2>
         </div>
@@ -53,14 +53,14 @@ const AboutWhatWeDo = () => (
         </Link>
       </Reveal>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
         {CARDS.map((card, i) => {
           const Icon = card.icon;
           return (
             <Reveal
               key={card.title}
               delay={i * 80}
-              className={`rounded-2xl border p-7 flex flex-col justify-between min-h-[240px] transition-transform duration-300 hover:-translate-y-1 ${card.tone}`}
+              className={`rounded-2xl border p-6 sm:p-7 flex flex-col justify-between min-h-[210px] sm:min-h-[240px] transition-transform duration-300 lg:hover:-translate-y-1 ${card.tone}`}
             >
               <div>
                 <div className="flex items-center justify-between mb-5">

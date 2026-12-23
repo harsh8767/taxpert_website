@@ -78,9 +78,14 @@ const Contact = () => {
               <h3 className="text-[10.5px] uppercase tracking-[0.16em] font-bold text-[var(--copper-text)] mb-1">
                 Office Address
               </h3>
-              <p className="text-[13.5px] text-[var(--navy)] leading-relaxed">
+              <a
+                href={CONTACT_INFO.mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[13.5px] text-[var(--navy)] leading-relaxed hover:text-[var(--copper-text)] hover:underline underline-offset-4 transition-colors block"
+              >
                 {CONTACT_INFO.address}
-              </p>
+              </a>
             </div>
           </div>
 
@@ -95,7 +100,7 @@ const Contact = () => {
                   <a
                     key={p.href}
                     href={p.href}
-                    className="tx-mono text-[13.5px] font-semibold text-[var(--navy)] py-1 hover:text-[var(--copper-text)] transition-colors"
+                    className="tx-mono inline-flex items-center min-h-[40px] text-[14px] font-semibold text-[var(--navy)] hover:text-[var(--copper-text)] transition-colors"
                   >
                     {p.display}
                   </a>
@@ -112,7 +117,7 @@ const Contact = () => {
               </h3>
               <a
                 href={`mailto:${CONTACT_INFO.email}`}
-                className="text-[13.5px] text-[var(--navy)] break-all hover:text-[var(--copper-text)] transition-colors block mb-3"
+                className="text-[13.5px] text-[var(--navy)] break-all hover:text-[var(--copper-text)] transition-colors inline-flex items-center min-h-[36px] mb-2"
               >
                 {CONTACT_INFO.email}
               </a>
@@ -124,7 +129,7 @@ const Contact = () => {
                     target="_blank"
                     rel="noreferrer"
                     aria-label={s.label}
-                    className="w-10 h-10 rounded-full border border-[var(--rule)] bg-[var(--paper)] inline-flex items-center justify-center text-[12px] font-bold text-[var(--navy)] hover:bg-[var(--navy)] hover:text-white hover:border-[var(--navy)] transition-colors"
+                    className="w-11 h-11 sm:w-10 sm:h-10 rounded-full border border-[var(--rule)] bg-[var(--paper)] inline-flex items-center justify-center text-[12px] font-bold text-[var(--navy)] hover:bg-[var(--navy)] hover:text-white hover:border-[var(--navy)] transition-colors"
                   >
                     {s.short}
                   </a>
@@ -138,7 +143,7 @@ const Contact = () => {
         <Reveal delay={90} className="h-full">
           <form
             onSubmit={handleSubmit}
-            className="h-full rounded-[22px] bg-[var(--navy)] text-[var(--paper)] border border-[#e6ad78]/20 p-6 sm:p-9 lg:p-10 flex flex-col justify-center gap-5 shadow-2xl"
+            className="h-full rounded-[22px] bg-[var(--navy)] text-[var(--paper)] border border-[#e6ad78]/20 p-5 sm:p-9 lg:p-10 flex flex-col justify-center gap-4 sm:gap-5 shadow-2xl"
           >
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
@@ -153,9 +158,10 @@ const Contact = () => {
                   name="name"
                   type="text"
                   autoComplete="name"
+                  enterKeyHint="next"
                   required
                   placeholder="Your Name"
-                  className="w-full min-h-[46px] rounded-xl bg-white/[0.06] border border-white/20 px-4 py-3 text-[16px] sm:text-[15px] text-white placeholder:text-[#8499b0] focus:outline-none focus:border-[var(--copper-soft)] transition-colors"
+                  className="w-full min-h-[48px] sm:min-h-[46px] rounded-xl bg-white/[0.06] border border-white/20 px-4 py-3 text-[16px] sm:text-[15px] text-white placeholder:text-[#8499b0] focus:outline-none focus:border-[var(--copper-soft)] transition-colors"
                 />
               </div>
               <div>
@@ -169,9 +175,11 @@ const Contact = () => {
                   id="phone"
                   name="phone"
                   type="tel"
+                  inputMode="tel"
                   autoComplete="tel"
+                  enterKeyHint="next"
                   placeholder="+91 XXXXX XXXXX"
-                  className="w-full min-h-[46px] rounded-xl bg-white/[0.06] border border-white/20 px-4 py-3 text-[16px] sm:text-[15px] text-white placeholder:text-[#8499b0] focus:outline-none focus:border-[var(--copper-soft)] transition-colors"
+                  className="w-full min-h-[48px] sm:min-h-[46px] rounded-xl bg-white/[0.06] border border-white/20 px-4 py-3 text-[16px] sm:text-[15px] text-white placeholder:text-[#8499b0] focus:outline-none focus:border-[var(--copper-soft)] transition-colors"
                 />
               </div>
             </div>
@@ -187,10 +195,12 @@ const Contact = () => {
                 id="email"
                 name="email"
                 type="email"
+                inputMode="email"
                 autoComplete="email"
+                enterKeyHint="next"
                 required
                 placeholder="your@email.com"
-                className="w-full min-h-[46px] rounded-xl bg-white/[0.06] border border-white/20 px-4 py-3 text-[16px] sm:text-[15px] text-white placeholder:text-[#8499b0] focus:outline-none focus:border-[var(--copper-soft)] transition-colors"
+                className="w-full min-h-[48px] sm:min-h-[46px] rounded-xl bg-white/[0.06] border border-white/20 px-4 py-3 text-[16px] sm:text-[15px] text-white placeholder:text-[#8499b0] focus:outline-none focus:border-[var(--copper-soft)] transition-colors"
               />
             </div>
 
@@ -205,6 +215,7 @@ const Contact = () => {
                 id="message"
                 name="message"
                 rows={4}
+                enterKeyHint="send"
                 required
                 placeholder="How can we help you? (GST, Direct Tax, MahaRERA, Audit, Finance...)"
                 className="w-full rounded-xl bg-white/[0.06] border border-white/20 px-4 py-3 text-[16px] sm:text-[15px] text-white placeholder:text-[#8499b0] focus:outline-none focus:border-[var(--copper-soft)] transition-colors resize-y"
@@ -222,7 +233,16 @@ const Contact = () => {
                 className="flex items-center gap-2 rounded-xl border border-[#e6ad78]/40 bg-white/[0.08] px-4 py-3 text-[13px] text-[#f3e3cf]"
               >
                 <CheckCircle2 size={16} className="text-[#34d399] shrink-0" />
-                <span>{submittedMsg} If WhatsApp didn&apos;t open, call {CONTACT_INFO.phones[0].display}.</span>
+                <span>
+                  {submittedMsg} If WhatsApp didn&apos;t open, call{' '}
+                  <a
+                    href={CONTACT_INFO.phones[0].href}
+                    className="tx-mono underline text-[var(--copper-soft)]"
+                  >
+                    {CONTACT_INFO.phones[0].display}
+                  </a>
+                  .
+                </span>
               </div>
             )}
           </form>

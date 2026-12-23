@@ -24,22 +24,39 @@
   --ratio-about-secondary: 4 / 3;
   --ratio-service: 4 / 3;
   --ratio-portrait: 3 / 4;
+
+  /* Aspect-Ratio Fluid Typography Scale (+8% Subtle Recommended) */
+  --tx-hero-h1: clamp(2.125rem, calc((2.4vw + 3.2vmin) * 1.08), 4.85rem);
+  --tx-section-h2: clamp(1.8125rem, calc((1.8vw + 2.4vmin) * 1.08), 3.6rem);
+  --tx-body: clamp(0.97rem, calc((0.45vw + 1.1vmin) * 1.08), 1.25rem);
+  --tx-kicker: clamp(0.72rem, calc((0.3vw + 0.85vmin) * 1.08), 0.875rem);
+  --tx-nav: clamp(0.72rem, calc((0.2vw + 0.9vmin) * 1.08), 0.84rem);
+  --tx-kpi: clamp(2.125rem, calc((1.8vw + 3vmin) * 1.08), 4rem);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     background: var(--paper);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 
   body {
     font-family: var(--font-sans);
+    font-size: var(--tx-body);
     background: var(--paper);
     color: var(--navy);
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
+    -webkit-tap-highlight-color: rgba(200, 111, 45, 0.16);
+  }
+
+  a,
+  button {
+    touch-action: manipulation;
   }
 
   section[id] {
@@ -80,24 +97,39 @@
 
 /* Fluid vertical rhythm across every screen height/ratio */
 .tx-section-pad {
-  padding-block: clamp(3.25rem, 5.5vw, 6rem);
+  padding-block: clamp(2.65rem, 5.2vw, 6rem);
 }
 
 /* Fluid Hero layout & short-viewport framing */
 .tx-hero-section {
-  padding-top: clamp(2rem, 3.6vw, 3.75rem);
-  padding-bottom: clamp(2.5rem, 4vw, 4.25rem);
+  padding-top: clamp(1.5rem, 3.6vw, 3.75rem);
+  padding-bottom: clamp(2rem, 4vw, 4.25rem);
 }
 
 .tx-hero-title {
-  font-size: clamp(2.15rem, 3.8vw, 4.1rem);
-  line-height: 1.06;
+  font-size: var(--tx-hero-h1);
+  line-height: 1.07;
   letter-spacing: -0.02em;
+}
+
+@media (max-width: 359px) {
+  .tx-hero-title {
+    font-size: 1.85rem;
+  }
 }
 
 /* Fluid section headings */
 .tx-section-title {
-  font-size: clamp(1.9rem, 3vw, 3.05rem);
+  font-size: var(--tx-section-h2);
+}
+
+/* Fluid nav & KPI helpers */
+.tx-nav-fluid {
+  font-size: var(--tx-nav);
+}
+
+.tx-kpi-num {
+  font-size: var(--tx-kpi);
 }
 
 /* Container-query scopes for split-screen MacBook / foldable windows */
@@ -130,7 +162,7 @@
     padding-bottom: 2rem;
   }
   .tx-hero-title {
-    font-size: clamp(2.4rem, 3.4vw, 3.4rem);
+    font-size: clamp(2.4rem, 3.6vw, 3.7rem);
   }
   .tx-hero-arch-wrap {
     max-width: min(460px, calc(58svh * 1.2));
@@ -169,10 +201,16 @@
 }
 
 .tx-footer-safe {
-  padding-bottom: max(2rem, env(safe-area-inset-bottom));
+  padding-bottom: max(5.5rem, calc(4.5rem + env(safe-area-inset-bottom)));
 }
 
-/* Cotton-paper analog grain overlay (kept below sticky header for Safari compositing) */
+@media (min-width: 768px) {
+  .tx-footer-safe {
+    padding-bottom: max(2rem, env(safe-area-inset-bottom));
+  }
+}
+
+/* Cotton-paper analog grain overlay (kept below sticky header; hidden on small phones for scroll smoothness) */
 .tx-grain {
   position: fixed;
   inset: 0;
@@ -183,6 +221,12 @@
   background-size: 200px 200px;
   transform: translateZ(0);
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (max-width: 639px) {
+  .tx-grain {
+    display: none;
+  }
 }
 
 /* Safari-safe arched clipping mask (prevents square-corner flash on img scale) */
@@ -232,7 +276,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
-  font-size: 0.6875rem;
+  font-size: var(--tx-kicker);
   text-transform: uppercase;
   letter-spacing: 0.24em;
   font-weight: 700;
@@ -270,7 +314,7 @@
   font-family: var(--font-serif);
   font-style: italic;
   line-height: 0.8;
-  font-size: clamp(7rem, 19vw, 17rem);
+  font-size: clamp(4.25rem, 17vw, 17rem);
   color: rgba(200, 111, 45, 0.055);
   letter-spacing: -0.04em;
   z-index: 0;
@@ -313,13 +357,19 @@
   transition: left 620ms var(--ease-editorial);
 }
 
-.tx-btn-copper:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 18px 34px -12px rgba(200, 111, 45, 0.82);
+.tx-btn-copper:active {
+  transform: scale(0.98);
 }
 
-.tx-btn-copper:hover::after {
-  left: 145%;
+@media (hover: hover) and (pointer: fine) {
+  .tx-btn-copper:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 34px -12px rgba(200, 111, 45, 0.82);
+  }
+
+  .tx-btn-copper:hover::after {
+    left: 145%;
+  }
 }
 
 /* Hairline underline link */
@@ -411,12 +461,19 @@
 /* Drop Cap */
 .tx-dropcap::first-letter {
   font-family: var(--font-serif);
-  font-size: 3.25rem;
+  font-size: 2.85rem;
   float: left;
   line-height: 0.84;
   padding-right: 0.25rem;
-  padding-top: 0.26rem;
+  padding-top: 0.22rem;
   color: var(--copper);
+}
+
+@media (min-width: 640px) {
+  .tx-dropcap::first-letter {
+    font-size: 3.25rem;
+    padding-top: 0.26rem;
+  }
 }
 
 /* Kinetic Ticker Ribbon */
@@ -424,19 +481,31 @@
   background: linear-gradient(90deg, #b0561d, #d07430, #b0561d);
   color: #ffffff;
   overflow: hidden;
-  padding: 0.78rem 0;
+  padding: 0.62rem 0;
 }
 
 .tx-ribbon-track {
   display: flex;
   width: max-content;
-  gap: 2.2rem;
+  gap: 1.5rem;
   align-items: center;
-  font-size: 0.72rem;
+  font-size: 0.65rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.16em;
   animation: txMarquee 28s linear infinite;
+}
+
+@media (min-width: 640px) {
+  .tx-ribbon {
+    padding: 0.78rem 0;
+  }
+
+  .tx-ribbon-track {
+    gap: 2.2rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+  }
 }
 
 .tx-ribbon:hover .tx-ribbon-track {

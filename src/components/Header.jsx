@@ -9,12 +9,20 @@ const Header = () => {
   const { pathname } = useLocation();
   const [drawerState, setDrawerState] = useState({ open: false, path: pathname });
   const [servicesState, setServicesState] = useState({ open: false, path: pathname });
+  const [drawerServicesState, setDrawerServicesState] = useState({ open: false, path: pathname });
   const drawerOpen = drawerState.open && drawerState.path === pathname;
   const servicesOpen = servicesState.open && servicesState.path === pathname;
+  const drawerServicesOpen =
+    drawerServicesState.open && drawerServicesState.path === pathname;
   const setDrawerOpen = (open) => setDrawerState({ open, path: pathname });
   const setServicesOpen = (open) =>
     setServicesState((prev) => ({
       open: typeof open === 'function' ? open(prev.open && prev.path === pathname) : open,
+      path: pathname,
+    }));
+  const toggleDrawerServices = () =>
+    setDrawerServicesState((prev) => ({
+      open: !(prev.open && prev.path === pathname),
       path: pathname,
     }));
   const navRef = useRef(null);
@@ -101,7 +109,10 @@ const Header = () => {
   return (
     <>
       {/* Top Announcement Bar */}
-      <div className="bg-[var(--navy-deep)] text-[#bdcad8] text-[11.5px] border-b border-white/[0.06]">
+      <div
+        className="bg-[var(--navy-deep)] text-[#bdcad8] text-[11.5px] border-b border-white/[0.06]"
+        style={{ paddingTop: 'env(safe-area-inset-top)' }}
+      >
         <div className="tx-container py-1.5">
           {/* Desktop & Tablet bar */}
           <div className="hidden md:flex items-center justify-between gap-4 whitespace-nowrap">
@@ -132,13 +143,14 @@ const Header = () => {
             </div>
           </div>
           {/* Compact mobile single-line bar */}
-          <div className="flex md:hidden items-center justify-between gap-2">
+          <div className="flex md:hidden items-center justify-between gap-2 min-h-[30px]">
             <span className="truncate">Pune · Since {CONTACT_INFO.since}</span>
             <a
               href={CONTACT_INFO.phones[0].href}
-              className="tx-mono text-[var(--copper-soft)] font-semibold whitespace-nowrap py-0.5"
+              className="tx-mono text-[var(--copper-soft)] font-semibold whitespace-nowrap inline-flex items-center gap-1 min-h-[32px] px-1"
             >
-              Call {CONTACT_INFO.phones[0].display}
+              <Phone size={11} className="shrink-0" />
+              {CONTACT_INFO.phones[0].display}
             </a>
           </div>
         </div>
@@ -150,16 +162,17 @@ const Header = () => {
         className="sticky top-0 z-50 backdrop-blur-md border-b border-[#e6ad78]/20 text-[var(--paper)]"
         style={{ backgroundColor: 'rgba(10, 27, 46, 0.92)' }}
       >
-        <div className="tx-container py-3 flex items-center justify-between gap-2 sm:gap-4">
+        <div className="tx-container py-2.5 flex items-center justify-between gap-2 sm:gap-4">
           {/* Brand Lockup */}
-          <Link to="/" className="flex items-center gap-2 sm:gap-2.5 shrink-0 min-w-0" aria-label="TAXPERTS Home">
-            <span className="inline-flex sm:hidden"><BrandMark size={31} /></span>
-            <span className="hidden sm:inline-flex"><BrandMark size={36} /></span>
+          <Link to="/" className="flex items-center gap-2 sm:gap-3 shrink-0 min-w-0" aria-label="TAXPERTS Home">
+            <span className="inline-flex sm:hidden"><BrandMark size={42} /></span>
+            <span className="hidden sm:inline-flex lg:hidden"><BrandMark size={50} /></span>
+            <span className="hidden lg:inline-flex"><BrandMark size={56} /></span>
             <div className="leading-none">
-              <div className="tx-serif text-[15px] sm:text-[18px] tracking-[0.07em] sm:tracking-[0.08em] text-[var(--paper)]">
+              <div className="tx-serif text-[15px] sm:text-[19px] tracking-[0.06em] sm:tracking-[0.08em] text-[var(--paper)]">
                 TAXPERTS
               </div>
-              <div className="text-[7.5px] sm:text-[8.5px] tracking-[0.2em] sm:tracking-[0.26em] uppercase text-[var(--copper-soft)] mt-1 whitespace-nowrap">
+              <div className="text-[7px] min-[360px]:text-[7.5px] sm:text-[8.5px] tracking-[0.12em] min-[360px]:tracking-[0.18em] sm:tracking-[0.26em] uppercase text-[var(--copper-soft)] mt-1 whitespace-nowrap">
                 Tax · Audit · Advisory
               </div>
             </div>
@@ -167,7 +180,7 @@ const Header = () => {
 
           {/* Desktop Navigation — uniform full-span spacing between logo and CTA */}
           <nav
-            className="hidden lg:flex flex-1 items-center justify-evenly px-3 xl:px-6 text-[11px] uppercase tracking-[0.17em] text-[#c7d2df]"
+            className="hidden lg:flex flex-1 items-center justify-evenly px-3 xl:px-6 tx-nav-fluid uppercase tracking-[0.17em] text-[#c7d2df]"
             aria-label="Primary"
           >
             {[
@@ -250,12 +263,12 @@ const Header = () => {
           </nav>
 
           {/* Actions */}
-          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <div className="flex items-center gap-1.5 min-[360px]:gap-2 sm:gap-2.5 shrink-0">
             <Link
               to="/contact"
-              className="tx-btn-copper !min-h-[38px] sm:!min-h-[44px] !px-3 sm:!px-5 !py-2 !text-[10.5px] sm:!text-[11px]"
+              className="tx-btn-copper !min-h-[40px] sm:!min-h-[44px] !px-2.5 min-[380px]:!px-3.5 sm:!px-5 !py-2 !text-[9.5px] min-[380px]:!text-[10.5px] sm:!text-[11px] !tracking-[0.06em] min-[380px]:!tracking-[0.1em]"
             >
-              Book Now
+              Consult Now
             </Link>
             <button
               ref={burgerRef}
@@ -263,7 +276,7 @@ const Header = () => {
               onClick={() => setDrawerOpen(true)}
               aria-label="Open menu"
               aria-expanded={drawerOpen}
-              className="lg:hidden w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-[#e6ad78]/35 text-[var(--paper)] inline-flex items-center justify-center hover:bg-white/10 transition-colors cursor-pointer shrink-0"
+              className="lg:hidden w-10 h-10 min-[360px]:w-11 min-[360px]:h-11 rounded-full border border-[#e6ad78]/35 text-[var(--paper)] inline-flex items-center justify-center hover:bg-white/10 transition-colors cursor-pointer shrink-0"
             >
               <Menu size={19} />
             </button>
@@ -286,14 +299,14 @@ const Header = () => {
         aria-label="Mobile Navigation"
         aria-hidden={!drawerOpen}
         inert={!drawerOpen}
-        className={`tx-drawer-safe fixed top-0 right-0 bottom-0 z-[110] w-[min(320px,86vw)] bg-[var(--navy)] text-[var(--paper)] border-l border-[#e6ad78]/20 shadow-2xl pl-5 flex flex-col justify-between transition-transform duration-300 ease-[var(--ease-editorial)] lg:hidden ${
+        className={`tx-drawer-safe fixed top-0 right-0 h-[100dvh] z-[110] w-[min(328px,88vw)] bg-[var(--navy)] text-[var(--paper)] border-l border-[#e6ad78]/20 shadow-2xl pl-5 flex flex-col justify-between transition-transform duration-300 ease-[var(--ease-editorial)] overscroll-contain lg:hidden ${
           drawerOpen ? 'translate-x-0 visible' : 'translate-x-full invisible'
         }`}
       >
         <div className="flex flex-col min-h-0">
           <div className="flex items-center justify-between pb-4 border-b border-white/10">
-            <div className="flex items-center gap-2.5">
-              <BrandMark size={30} />
+            <div className="flex items-center gap-3">
+              <BrandMark size={44} />
               <span className="tx-serif text-lg tracking-[0.08em]">TAXPERTS</span>
             </div>
             <button
@@ -307,11 +320,68 @@ const Header = () => {
             </button>
           </div>
 
-          <nav className="flex flex-col py-2 overflow-y-auto">
+          <nav className="flex flex-col py-2 overflow-y-auto overscroll-contain">
             {[
               { label: 'Home', to: '/', num: '01' },
               { label: 'About & Story', to: '/about', num: '02' },
-              { label: 'Our Services', to: '/services', num: '03' },
+            ].map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                className={`flex items-center justify-between py-3.5 min-h-[50px] border-b border-white/[0.08] tx-serif text-[20px] transition-colors ${
+                  isActive(item.to) ? 'text-[var(--copper-soft)]' : 'hover:text-[var(--copper-soft)]'
+                }`}
+              >
+                <span>{item.label}</span>
+                <span className="tx-mono text-[11px] text-[var(--copper-soft)]">{item.num}</span>
+              </Link>
+            ))}
+
+            {/* Expandable Services group */}
+            <div className="border-b border-white/[0.08]">
+              <button
+                type="button"
+                onClick={toggleDrawerServices}
+                aria-expanded={drawerServicesOpen}
+                className={`w-full flex items-center justify-between py-3.5 min-h-[50px] tx-serif text-[20px] transition-colors cursor-pointer ${
+                  isActive('/services') ? 'text-[var(--copper-soft)]' : 'hover:text-[var(--copper-soft)]'
+                }`}
+              >
+                <span>Our Services</span>
+                <span className="inline-flex items-center gap-2 text-[var(--copper-soft)]">
+                  <span className="tx-mono text-[11px]">03</span>
+                  <ChevronDown
+                    size={16}
+                    className={`transition-transform duration-200 ${drawerServicesOpen ? 'rotate-180' : ''}`}
+                  />
+                </span>
+              </button>
+              {drawerServicesOpen && (
+                <div className="pb-3 pl-2 space-y-1">
+                  <Link
+                    to="/services"
+                    className="flex items-center justify-between py-2.5 px-3 rounded-xl bg-white/[0.05] text-[13px] font-semibold text-[var(--copper-soft)]"
+                  >
+                    <span>All 6 Practices</span>
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                  {SERVICE_SLUGS.map((slug) => (
+                    <Link
+                      key={slug}
+                      to={`/services/${slug}`}
+                      className="flex items-center justify-between py-2.5 px-3 rounded-xl text-[13.5px] text-[#d8e1ea] active:bg-white/[0.08]"
+                    >
+                      <span>{SERVICE_PAGES[slug].title}</span>
+                      <span className="tx-mono text-[10px] text-[var(--copper-soft)]">
+                        {SERVICE_PAGES[slug].num}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {[
               { label: 'Board & Team', to: '/team', num: '04' },
               { label: 'Industries', to: '/industries', num: '05' },
               { label: 'Insights', to: '/insights', num: '06' },
@@ -320,7 +390,9 @@ const Header = () => {
               <Link
                 key={item.to}
                 to={item.to}
-                className="flex items-center justify-between py-3.5 border-b border-white/[0.08] tx-serif text-[20px] hover:text-[var(--copper-soft)] transition-colors"
+                className={`flex items-center justify-between py-3.5 min-h-[50px] border-b border-white/[0.08] tx-serif text-[20px] transition-colors ${
+                  isActive(item.to) ? 'text-[var(--copper-soft)]' : 'hover:text-[var(--copper-soft)]'
+                }`}
               >
                 <span>{item.label}</span>
                 <span className="tx-mono text-[11px] text-[var(--copper-soft)]">{item.num}</span>
@@ -329,21 +401,22 @@ const Header = () => {
           </nav>
         </div>
 
-        <div className="pt-4 space-y-2.5">
+        <div className="pt-4 space-y-2.5 border-t border-white/10">
           <Link to="/contact" className="tx-btn-copper w-full">
             Book a Consultation
           </Link>
-          <div className="pt-2 space-y-1">
+          <div className="pt-1 space-y-0.5">
             {CONTACT_INFO.phones.map((p) => (
               <a
                 key={p.href}
                 href={p.href}
-                className="tx-mono block text-[13px] text-[var(--paper)] py-1 hover:text-[var(--copper-soft)]"
+                className="tx-mono flex items-center gap-2 text-[13px] text-[var(--paper)] min-h-[38px] hover:text-[var(--copper-soft)]"
               >
+                <Phone size={13} className="text-[var(--copper-soft)] shrink-0" />
                 {p.display}
               </a>
             ))}
-            <p className="text-[11.5px] text-[#9eb0c3]">Wadgaon Bk, Pune – 411041</p>
+            <p className="text-[11.5px] text-[#9eb0c3] pt-0.5">Vadgaon Bk., Pune 411041</p>
           </div>
         </div>
       </aside>

@@ -1,29 +1,21 @@
+import ResponsivePicture from './ResponsivePicture';
+import { BRAND_ASSETS } from '../data/siteData';
+
 const BrandMark = ({ size = 36 }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 36 36"
-    fill="none"
+  <span
+    className="inline-flex shrink-0 rounded-full overflow-hidden ring-1 ring-[#e6ad78]/70 bg-[#0a1b2e]"
+    style={{ width: size, height: size }}
     aria-hidden="true"
-    className="shrink-0"
   >
-    <rect
-      width="36"
-      height="36"
-      rx="18"
-      fill="#0a1b2e"
-      stroke="#e6ad78"
-      strokeOpacity="0.72"
-      strokeWidth="1"
+    <ResponsivePicture
+      asset={BRAND_ASSETS.badge}
+      alt=""
+      sizes={`${size}px`}
+      loading="eager"
+      pictureClassName="block w-full h-full"
+      className="w-full h-full object-cover"
     />
-    <path
-      d="M11 12.5H25M18 12.5V25M14.5 25H21.5"
-      stroke="#f7f3eb"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-    />
-    <circle cx="24.5" cy="24.5" r="1.6" fill="#d77b36" />
-  </svg>
+  </span>
 );
 
 export default BrandMark;

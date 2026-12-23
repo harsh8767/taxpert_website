@@ -78,7 +78,7 @@ const Services = ({ showExhibitions = true }) => {
 
         {/* Staggered Exhibition Gallery (container-query responsive) */}
         {showExhibitions && (
-          <div className="tx-cq-exhibit grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-8 mb-14 sm:mb-16">
+          <div className="tx-cq-exhibit grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-8 mb-10 sm:mb-16">
             {FEATURE_EXHIBITIONS.map((card, i) => (
               <Reveal key={card.slug} delay={i * 90}>
                 <button
@@ -128,12 +128,12 @@ const Services = ({ showExhibitions = true }) => {
         {/* Scroll-safe Sliding Pill Directory (All 6 Services & 29+ Deliverables) */}
         <div
           ref={explorerRef}
-          className={showExhibitions ? 'pt-11 border-t border-[var(--rule)] scroll-mt-24' : ''}
+          className={showExhibitions ? 'pt-8 sm:pt-11 border-t border-[var(--rule)] scroll-mt-24' : ''}
         >
-          <p className="tx-kicker mb-5">Full Service Directory · 29+ Deliverables</p>
+          <p className="tx-kicker mb-4 sm:mb-5">Full Service Directory · 29+ Deliverables</p>
 
-          <div className="relative mb-6">
-            <div ref={scrollerRef} className="overflow-x-auto tx-no-scrollbar pb-1">
+          <div className="relative mb-5 sm:mb-6 -mx-4 sm:mx-0">
+            <div ref={scrollerRef} className="overflow-x-auto tx-no-scrollbar pb-1 px-4 pr-10 sm:px-0 sm:pr-0">
               <div
                 className="relative inline-flex p-1.5 rounded-full bg-[var(--paper-2)] border border-[var(--rule)] whitespace-nowrap"
                 role="tablist"
@@ -157,7 +157,7 @@ const Services = ({ showExhibitions = true }) => {
                     role="tab"
                     aria-selected={idx === activeIdx}
                     onClick={() => selectTab(idx)}
-                    className={`relative z-10 px-4 sm:px-5 py-2.5 min-h-[40px] rounded-full text-[12.5px] font-semibold whitespace-nowrap transition-colors duration-200 cursor-pointer ${
+                    className={`relative z-10 px-4 sm:px-5 py-2.5 min-h-[44px] sm:min-h-[40px] rounded-full text-[12.5px] font-semibold whitespace-nowrap transition-colors duration-200 cursor-pointer ${
                       idx === activeIdx
                         ? 'text-[var(--paper)]'
                         : 'text-[var(--slate)] hover:text-[var(--navy)]'
@@ -177,27 +177,27 @@ const Services = ({ showExhibitions = true }) => {
           </div>
 
           <div
-            className={`rounded-[20px] bg-[var(--ivory)] border border-[var(--rule)] p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-[0.85fr_1.15fr] gap-8 lg:gap-10 items-start transition-all duration-200 ${
+            className={`rounded-[20px] bg-[var(--ivory)] border border-[var(--rule)] p-5 sm:p-9 grid grid-cols-1 lg:grid-cols-[0.85fr_1.15fr] gap-6 sm:gap-8 lg:gap-10 items-start transition-all duration-200 ${
               switching ? 'opacity-0 translate-y-1.5' : 'opacity-100 translate-y-0'
             }`}
           >
             <div>
-              <div className="tx-serif italic text-[18px] text-[var(--copper-text)]">
+              <div className="tx-serif italic text-[17px] sm:text-[18px] text-[var(--copper-text)]">
                 Practice {activeService.num}
               </div>
-              <h3 className="tx-serif text-3xl sm:text-[2rem] text-[var(--navy)] leading-[1.12] mt-1.5 mb-3">
+              <h3 className="tx-serif text-[1.65rem] sm:text-[2rem] text-[var(--navy)] leading-[1.12] mt-1.5 mb-2.5 sm:mb-3">
                 {activeService.title}
               </h3>
-              <p className="text-[14.5px] leading-[1.7] text-[var(--slate)] mb-6">
+              <p className="text-[14px] sm:text-[14.5px] leading-[1.68] sm:leading-[1.7] text-[var(--slate)] mb-5 sm:mb-6">
                 {activeService.subtitle}
               </p>
-              <div className="flex flex-wrap items-center gap-5">
-                <Link to={`/services/${activeSlug}`} className="tx-link-hair">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                <Link to={`/services/${activeSlug}`} className="tx-link-hair min-h-[40px] inline-flex items-center">
                   View Full Page <ArrowRight size={14} />
                 </Link>
                 <Link
                   to="/contact"
-                  className="text-[12px] uppercase tracking-[0.14em] font-semibold text-[var(--slate)] hover:text-[var(--navy)] transition-colors"
+                  className="text-[12px] uppercase tracking-[0.14em] font-semibold text-[var(--slate)] hover:text-[var(--navy)] transition-colors min-h-[40px] inline-flex items-center"
                 >
                   Book Consultation
                 </Link>

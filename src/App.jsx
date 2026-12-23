@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter as Router, Route, Routes, useLocation } from 'react-router-dom';
 import { ScrollProgress } from './components/MotionPrimitives';
+import MobileQuickBar from './components/MobileQuickBar';
 import Home from './pages/Home';
 import './App.css';
 
@@ -57,6 +58,7 @@ function App() {
           <Route path="/insights" element={<Insights />} />
         </Routes>
       </Suspense>
+      <MobileQuickBar />
     </Router>
   );
 }

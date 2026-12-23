@@ -16,7 +16,7 @@ const AboutPage = () => (
         eyebrow="Since 2010 · Pune"
         title="About"
         italicTitle="TAXPERTS."
-        subtitle="A full-service taxation, audit, MahaRERA compliance, and business advisory firm built around calm precision and partner-led trust."
+        subtitle="A full-service taxation, audit, MahaRERA compliance and business advisory firm built around calm precision and partner-led trust."
         watermark="Story"
       />
       <ServicesTabs showStats />

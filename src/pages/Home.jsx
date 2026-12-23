@@ -27,12 +27,12 @@ const Home = () => (
       <Team />
 
       {/* Industries & Insights Editorial Doorways */}
-      <section className="bg-[var(--paper-2)] border-b border-[var(--rule)] py-14 sm:py-16">
-        <div className="tx-container grid grid-cols-1 md:grid-cols-2 gap-6">
+      <section className="bg-[var(--paper-2)] border-b border-[var(--rule)] py-11 sm:py-16">
+        <div className="tx-container grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
           <Reveal>
             <Link
               to="/industries"
-              className="group block rounded-2xl bg-[var(--ivory)] border border-[var(--rule)] p-7 sm:p-8 hover:border-[var(--copper)] transition-colors"
+              className="group block rounded-2xl bg-[var(--ivory)] border border-[var(--rule)] p-6 sm:p-8 hover:border-[var(--copper)] transition-colors"
             >
               <span className="tx-mono text-[10.5px] uppercase tracking-[0.16em] text-[var(--copper-text)] font-bold">
                 Industries · Coming Soon
@@ -53,7 +53,7 @@ const Home = () => (
           <Reveal delay={90}>
             <Link
               to="/insights"
-              className="group block rounded-2xl bg-[var(--ivory)] border border-[var(--rule)] p-7 sm:p-8 hover:border-[var(--copper)] transition-colors"
+              className="group block rounded-2xl bg-[var(--ivory)] border border-[var(--rule)] p-6 sm:p-8 hover:border-[var(--copper)] transition-colors"
             >
               <span className="tx-mono text-[10.5px] uppercase tracking-[0.16em] text-[var(--copper-text)] font-bold">
                 Insights · Coming Soon
