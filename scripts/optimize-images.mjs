@@ -12,6 +12,9 @@ const PHOTO_JOBS = [
   { name: 'audit-still-life', file: 'audit-still-life.jpg', widths: [640, 1000], avifQ: 50, webpQ: 76, jpgQ: 78 },
   { name: 'advisory-team', file: 'advisory-team.jpg', widths: [640, 1000], avifQ: 50, webpQ: 76, jpgQ: 78 },
   { name: 'banking-colonnade', file: 'banking-colonnade.jpg', widths: [640, 1000], avifQ: 50, webpQ: 76, jpgQ: 78 },
+  { name: 'gst-indirect-tax', file: 'gst-indirect-tax.jpg', widths: [640, 1000], avifQ: 50, webpQ: 76, jpgQ: 78 },
+  { name: 'direct-tax-itr', file: 'direct-tax-itr.jpg', widths: [640, 1000], avifQ: 50, webpQ: 76, jpgQ: 78 },
+  { name: 'corporate-secretarial', file: 'corporate-secretarial.jpg', widths: [640, 1000], avifQ: 50, webpQ: 76, jpgQ: 78 },
   { name: 'vikram-portrait', file: 'vikram-portrait.jpg', widths: [480, 720], avifQ: 54, webpQ: 80, jpgQ: 82 },
   { name: 'shrikant-portrait', file: 'shrikant-portrait.jpg', widths: [480, 720], avifQ: 54, webpQ: 80, jpgQ: 82 },
 ];

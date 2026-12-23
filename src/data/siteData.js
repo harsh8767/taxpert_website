@@ -23,6 +23,21 @@ import bankingColonnade1000Avif from '../assets/editorial/opt/banking-colonnade-
 import bankingColonnade640Webp from '../assets/editorial/opt/banking-colonnade-640.webp';
 import bankingColonnade1000Webp from '../assets/editorial/opt/banking-colonnade-1000.webp';
 
+import gstIndirectTax640Avif from '../assets/editorial/opt/gst-indirect-tax-640.avif';
+import gstIndirectTax1000Avif from '../assets/editorial/opt/gst-indirect-tax-1000.avif';
+import gstIndirectTax640Webp from '../assets/editorial/opt/gst-indirect-tax-640.webp';
+import gstIndirectTax1000Webp from '../assets/editorial/opt/gst-indirect-tax-1000.webp';
+
+import directTaxItr640Avif from '../assets/editorial/opt/direct-tax-itr-640.avif';
+import directTaxItr1000Avif from '../assets/editorial/opt/direct-tax-itr-1000.avif';
+import directTaxItr640Webp from '../assets/editorial/opt/direct-tax-itr-640.webp';
+import directTaxItr1000Webp from '../assets/editorial/opt/direct-tax-itr-1000.webp';
+
+import corporateSecretarial640Avif from '../assets/editorial/opt/corporate-secretarial-640.avif';
+import corporateSecretarial1000Avif from '../assets/editorial/opt/corporate-secretarial-1000.avif';
+import corporateSecretarial640Webp from '../assets/editorial/opt/corporate-secretarial-640.webp';
+import corporateSecretarial1000Webp from '../assets/editorial/opt/corporate-secretarial-1000.webp';
+
 import vikram480Avif from '../assets/editorial/opt/vikram-portrait-480.avif';
 import vikram720Avif from '../assets/editorial/opt/vikram-portrait-720.avif';
 import vikram480Webp from '../assets/editorial/opt/vikram-portrait-480.webp';
@@ -88,6 +103,27 @@ export const EDITORIAL_IMAGES = {
     avifSrcSet: `${bankingColonnade640Avif} 640w, ${bankingColonnade1000Avif} 1000w`,
     webpSrcSet: `${bankingColonnade640Webp} 640w, ${bankingColonnade1000Webp} 1000w`,
     fallback: bankingColonnade1000Webp,
+    width: 1000,
+    height: 750,
+  },
+  gstIndirectTax: {
+    avifSrcSet: `${gstIndirectTax640Avif} 640w, ${gstIndirectTax1000Avif} 1000w`,
+    webpSrcSet: `${gstIndirectTax640Webp} 640w, ${gstIndirectTax1000Webp} 1000w`,
+    fallback: gstIndirectTax1000Webp,
+    width: 1000,
+    height: 750,
+  },
+  directTaxItr: {
+    avifSrcSet: `${directTaxItr640Avif} 640w, ${directTaxItr1000Avif} 1000w`,
+    webpSrcSet: `${directTaxItr640Webp} 640w, ${directTaxItr1000Webp} 1000w`,
+    fallback: directTaxItr1000Webp,
+    width: 1000,
+    height: 750,
+  },
+  corporateSecretarial: {
+    avifSrcSet: `${corporateSecretarial640Avif} 640w, ${corporateSecretarial1000Avif} 1000w`,
+    webpSrcSet: `${corporateSecretarial640Webp} 640w, ${corporateSecretarial1000Webp} 1000w`,
+    fallback: corporateSecretarial1000Webp,
     width: 1000,
     height: 750,
   },
@@ -286,6 +322,30 @@ export const TEAM_MEMBERS = [
 export const FEATURE_EXHIBITIONS = [
   {
     num: '01',
+    slug: 'gst-indirect-tax',
+    tabIndex: 0,
+    title: 'GST & Indirect Tax',
+    description:
+      'Registration, return filing, reconciliation, assessments, notices and appeals for businesses of all sizes.',
+    asset: EDITORIAL_IMAGES.gstIndirectTax,
+    alt: 'Brushed-brass balance scale, desk calculator, copper-tied cotton invoice ledgers and Oxford navy fountain pen on sunlit travertine',
+    arched: true,
+    stagger: false,
+  },
+  {
+    num: '02',
+    slug: 'direct-tax-itr',
+    tabIndex: 1,
+    title: 'Direct Tax & ITR',
+    description:
+      'Income tax filings, assessments, capital gains, TDS/TCS returns and TRACES rectification support.',
+    asset: EDITORIAL_IMAGES.directTaxItr,
+    alt: 'Oxford navy leather filing portfolio with copper-tabbed dossiers, reading glasses and warm brass banker lamp beside arched windows',
+    arched: false,
+    stagger: true,
+  },
+  {
+    num: '03',
     slug: 'maharera-services',
     tabIndex: 2,
     title: 'MahaRERA Services',
@@ -297,7 +357,7 @@ export const FEATURE_EXHIBITIONS = [
     stagger: false,
   },
   {
-    num: '02',
+    num: '04',
     slug: 'audit-assurance',
     tabIndex: 3,
     title: 'Audit & Assurance',
@@ -306,10 +366,10 @@ export const FEATURE_EXHIBITIONS = [
     asset: EDITORIAL_IMAGES.auditStillLife,
     alt: 'Bound cotton-paper ledger, Oxford navy folio, and brushed copper fountain pen',
     arched: false,
-    stagger: true,
+    stagger: false,
   },
   {
-    num: '03',
+    num: '05',
     slug: 'banking-finance',
     tabIndex: 4,
     title: 'Banking & Finance',
@@ -318,6 +378,18 @@ export const FEATURE_EXHIBITIONS = [
     asset: EDITORIAL_IMAGES.bankingColonnade,
     alt: 'Sweeping travertine financial colonnade with brass railings and dramatic daylight',
     arched: true,
+    stagger: true,
+  },
+  {
+    num: '06',
+    slug: 'corporate-secretarial',
+    tabIndex: 5,
+    title: 'Corporate & Secretarial',
+    description:
+      "Incorporation, MCA annual filings, share transfers, board governance, Directors' Report & restoration.",
+    asset: EDITORIAL_IMAGES.corporateSecretarial,
+    alt: 'Sculptural brass embossing seal press, wax seal stamp and linen-bound board minute book in a sunlit walnut boardroom',
+    arched: false,
     stagger: false,
   },
 ];
